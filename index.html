@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вальгус під контролем: метод Лариси Вуллінгер для мам</title>
+  <meta name="description" content="Допоможіть дитині ходити правильно вже за 4 тижні — вдома, без черг і медичної освіти. Міні-курс за 199 грн." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    [x-cloak] { display: none !important; }
+
+    /* Photo placeholder — shown when image fails to load or src is empty */
+    .photo-placeholder {
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .photo-placeholder svg {
+      color: #94a3b8;
+    }
+
+    /* Hide broken image icon; show placeholder background instead */
+    img.photo-with-fallback {
+      object-fit: cover;
+    }
+    img.photo-with-fallback[src="images/larisa.jpg"]:not([data-loaded]),
+    img.photo-with-fallback[src="images/hero-child.jpg"]:not([data-loaded]) {
+      visibility: hidden;
+    }
+
+    .gradient-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #115e59 100%);
+    }
+
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.10);
+    }
+
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    .pulse-slow { animation: pulse-slow 2s infinite; }
+  </style>
+</head>
+<body class="font-sans text-slate-800 bg-white antialiased">
+
+<!-- ============================================================
+     NAV (sticky minimal)
+     ============================================================ -->
+<nav class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-100 shadow-sm">
+  <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+    <span class="font-bold text-brand-700 text-lg leading-tight">Метод Лариси Вуллінгер</span>
+    <a href="#offer"
+       class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-semibold text-sm px-4 py-2 rounded-full transition">
+      Отримати за 199 грн →
+    </a>
+  </div>
+</nav>
+
+<!-- ============================================================
+     1. HERO
+     ============================================================ -->
+<section class="gradient-hero text-white pt-16 pb-20 px-4">
+  <div class="max-w-4xl mx-auto text-center">
+
+    <!-- Badge -->
+    <span class="inline-block bg-amber-400 text-slate-900 text-xs font-semibold uppercase tracking-wider px-4 py-1 rounded-full mb-6">
+      Урок 0 — безкоштовно всередині
+    </span>
+
+    <!-- Headline -->
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-5">
+      Допоможіть дитині ходити правильно<br class="hidden sm:block" />
+      вже за&nbsp;4&nbsp;тижні —<br />
+      <span class="text-amber-300">вдома, без черг і медичної освіти</span>
+    </h1>
+
+    <!-- Subheadline -->
+    <p class="text-teal-100 text-lg sm:text-xl max-w-2xl mx-auto mb-8">
+      Практичний міні-курс для мам дітей з вальгусною деформацією стоп.
+      Перші зміни в ході вашої дитини — за&nbsp;4&nbsp;тижні занять вдома.
+    </p>
+
+    <!-- Hero photo area (optional) -->
+    <div class="relative inline-block mb-8">
+      <!-- TODO: Replace src with actual hero photo when ready -->
+      <div class="photo-placeholder w-64 h-64 sm:w-80 sm:h-80 rounded-full mx-auto border-4 border-white/30 shadow-2xl overflow-hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-24 h-24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        </svg>
+        <!-- Uncomment and replace src when photo is ready:
+        <img src="images/hero-child.jpg" alt="Дитина після курсу" class="w-full h-full object-cover photo-with-fallback" />
+        -->
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-6">
+      <a href="#offer"
+         class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold text-lg px-8 py-4 rounded-xl shadow-lg transition transform hover:scale-105 w-full sm:w-auto text-center">
+        Отримати міні-курс за 199 грн
+      </a>
+    </div>
+
+    <!-- Trust signals -->
+    <div class="flex flex-wrap justify-center gap-4 text-sm text-teal-100">
+      <span class="flex items-center gap-1">
+        <svg class="w-4 h-4 text-amber-300" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+        Гарантія 7 днів — повернення без питань
+      </span>
+      <span class="flex items-center gap-1">
+        <svg class="w-4 h-4 text-amber-300" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+        Урок 0 — безкоштовно
+      </span>
+      <span class="flex items-center gap-1">
+        <svg class="w-4 h-4 text-amber-300" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+        Миттєвий доступ після оплати
+      </span>
+    </div>
+
+    <!-- Countdown timer -->
+    <div x-data="countdown()" x-init="start()" class="mt-8">
+      <p class="text-teal-200 text-sm mb-2">⏰ Ціна 199 грн діє ще:</p>
+      <div class="flex justify-center gap-3">
+        <template x-for="(unit, i) in units" :key="i">
+          <div class="bg-white/10 backdrop-blur rounded-lg px-4 py-2 min-w-[64px] text-center">
+            <div class="text-2xl font-bold text-white" x-text="unit.value"></div>
+            <div class="text-xs text-teal-200 uppercase tracking-wide" x-text="unit.label"></div>
+          </div>
+        </template>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     2. ПРОБЛЕМА
+     ============================================================ -->
+<section class="bg-slate-50 py-16 px-4">
+  <div class="max-w-4xl mx-auto">
+
+    <div class="text-center mb-10">
+      <p class="text-brand-600 font-semibold uppercase tracking-wider text-sm mb-2">Знайоме?</p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">
+        Мами дітей з вальгусом добре знають цей біль
+      </h2>
+    </div>
+
+    <div class="grid sm:grid-cols-3 gap-6 mb-10">
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-red-100 card-hover">
+        <div class="text-3xl mb-3">😓</div>
+        <h3 class="font-bold text-slate-800 mb-2">Черги тижнями</h3>
+        <p class="text-slate-600 text-sm">
+          Запис до ортопеда — через 2–3 тижні. А тим часом дитина продовжує ходити неправильно і проблема поглиблюється.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-red-100 card-hover">
+        <div class="text-3xl mb-3">😰</div>
+        <h3 class="font-bold text-slate-800 mb-2">Страх нашкодити</h3>
+        <p class="text-slate-600 text-sm">
+          В інтернеті суперечлива інформація. Невідомо, які вправи безпечні, а які можуть зробити гірше. Краще взагалі нічого не робити?
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-red-100 card-hover">
+        <div class="text-3xl mb-3">😤</div>
+        <h3 class="font-bold text-slate-800 mb-2">Вправи без результату</h3>
+        <p class="text-slate-600 text-sm">
+          Лікар призначив вправи, але не показав техніку. Робимо щось, але незрозуміло — правильно чи ні. Результату немає вже 3 місяці.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="text-center bg-brand-50 rounded-2xl p-8 border border-brand-100">
+      <p class="text-xl sm:text-2xl font-bold text-slate-800 leading-snug">
+        Що якби ви могли побачити зміни<br class="hidden sm:block" />
+        в ході дитини вже за 4 тижні — прямо вдома?
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     3. РІШЕННЯ
+     ============================================================ -->
+<section class="bg-white py-16 px-4">
+  <div class="max-w-4xl mx-auto">
+
+    <div class="text-center mb-10">
+      <p class="text-brand-600 font-semibold uppercase tracking-wider text-sm mb-2">Рішення</p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">
+        Метод Лариси Вуллінгер: система, яка працює
+      </h2>
+      <p class="text-slate-600 mt-3 max-w-2xl mx-auto">
+        Покроковий міні-курс, де кожна вправа показана на реальній дитині. Ніякої теорії без практики.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-6">
+
+      <div class="flex gap-4 items-start p-5 bg-brand-50 rounded-2xl border border-brand-100">
+        <div class="bg-brand-600 text-white rounded-xl w-10 h-10 flex-shrink-0 flex items-center justify-center font-bold text-lg">0</div>
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <h3 class="font-bold text-slate-800">Урок 0 — безкоштовно</h3>
+            <span class="bg-amber-400 text-xs font-semibold px-2 py-0.5 rounded-full text-slate-900">Швидка перемога</span>
+          </div>
+          <p class="text-slate-600 text-sm">«Діагностика вдома за 3 хв» — дізнайтесь точний ступінь вальгусу вашої дитини прямо зараз. Перша перемога — ще до купівлі.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-4 items-start p-5 bg-slate-50 rounded-2xl">
+        <div class="bg-brand-600 text-white rounded-xl w-10 h-10 flex-shrink-0 flex items-center justify-center font-bold text-lg">1</div>
+        <div>
+          <h3 class="font-bold text-slate-800 mb-1">Урок 1 — Базові вправи</h3>
+          <p class="text-slate-600 text-sm">«3 базові вправи: техніка + показ на дитині» — покроковий відеоурок. Побачите точно, як і куди ставити руки.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-4 items-start p-5 bg-slate-50 rounded-2xl border-2 border-brand-200">
+        <div class="bg-brand-600 text-white rounded-xl w-10 h-10 flex-shrink-0 flex items-center justify-center font-bold text-lg">2</div>
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <h3 class="font-bold text-slate-800">Урок 2 — Що НЕ робити</h3>
+            <span class="bg-rose-100 text-rose-700 text-xs font-semibold px-2 py-0.5 rounded-full">Закриває страх</span>
+          </div>
+          <p class="text-slate-600 text-sm">«Помилки, які шкодять» — дізнайтесь, які дії реально небезпечні. Після цього уроку страх "зробити гірше" зникає назавжди.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-4 items-start p-5 bg-slate-50 rounded-2xl">
+        <div class="bg-brand-600 text-white rounded-xl w-10 h-10 flex-shrink-0 flex items-center justify-center font-bold text-lg">3</div>
+        <div>
+          <h3 class="font-bold text-slate-800 mb-1">Урок 3 — Прогресія</h3>
+          <p class="text-slate-600 text-sm">«Що робити, коли є покращення» — як розвивати успіх і не зупинятись на досягнутому.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     4. ВІДЕО (placeholder)
+     ============================================================ -->
+<section class="bg-slate-50 py-16 px-4">
+  <div class="max-w-3xl mx-auto text-center">
+
+    <p class="text-brand-600 font-semibold uppercase tracking-wider text-sm mb-2">Подивіться</p>
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mb-8">
+      Ларися розповідає про метод
+    </h2>
+
+    <!-- TODO: Замініть VIDEO_ID нижче на реальний YouTube ID відео -->
+    <div class="relative w-full rounded-2xl overflow-hidden shadow-xl bg-slate-800 aspect-video flex items-center justify-center">
+      <!-- Uncomment when YouTube video ID is known:
+      <iframe
+        class="absolute inset-0 w-full h-full"
+        src="https://www.youtube.com/embed/VIDEO_ID?rel=0"
+        title="Метод Лариси Вуллінгер — відео"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+      -->
+      <div class="text-center text-slate-400 px-8">
+        <svg class="w-16 h-16 mx-auto mb-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <p class="text-sm font-medium text-slate-400">Відео буде тут — вставте YouTube ID у код</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     5. ПЕРЕВАГИ
+     ============================================================ -->
+<section class="bg-white py-16 px-4">
+  <div class="max-w-4xl mx-auto">
+
+    <div class="text-center mb-10">
+      <p class="text-brand-600 font-semibold uppercase tracking-wider text-sm mb-2">Переваги</p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">
+        Чому це працює для зайнятих мам
+      </h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div class="bg-slate-50 rounded-2xl p-5 card-hover">
+        <div class="text-3xl mb-3">⏱️</div>
+        <h3 class="font-bold text-slate-800 mb-1">3 хвилини на діагностику</h3>
+        <p class="text-slate-600 text-sm">Урок 0 навчить вас за 3 хвилини зрозуміти стан стоп вашої дитини — без спеціального обладнання.</p>
+      </div>
+
+      <div class="bg-slate-50 rounded-2xl p-5 card-hover">
+        <div class="text-3xl mb-3">🎥</div>
+        <h3 class="font-bold text-slate-800 mb-1">Техніка показана на дитині</h3>
+        <p class="text-slate-600 text-sm">Жодних абстрактних пояснень. Кожна вправа — з реальною дитиною, крок за кроком.</p>
+      </div>
+
+      <div class="bg-slate-50 rounded-2xl p-5 card-hover">
+        <div class="text-3xl mb-3">📋</div>
+        <h3 class="font-bold text-slate-800 mb-1">PDF-щоденник прогресу</h3>
+        <p class="text-slate-600 text-sm">Чекліст «4 тижні прогресу» — щоденно фіксуйте результат і бачте, як дитина покращується.</p>
+      </div>
+
+      <div class="bg-slate-50 rounded-2xl p-5 card-hover">
+        <div class="text-3xl mb-3">👟</div>
+        <h3 class="font-bold text-slate-800 mb-1">Правильне взуття</h3>
+        <p class="text-slate-600 text-sm">Гайд «5 критеріїв взуття при вальгусі» — більше ніяких помилок у магазині.</p>
+      </div>
+
+      <div class="bg-slate-50 rounded-2xl p-5 card-hover">
+        <div class="text-3xl mb-3">🏠</div>
+        <h3 class="font-bold text-slate-800 mb-1">Без медичної освіти</h3>
+        <p class="text-slate-600 text-sm">Курс розроблений спеціально для мам. Зрозуміло, просто, безпечно.</p>
+      </div>
+
+      <div class="bg-brand-50 rounded-2xl p-5 card-hover border border-brand-200">
+        <div class="text-3xl mb-3">🛡️</div>
+        <h3 class="font-bold text-slate-800 mb-1">Гарантія 7 днів</h3>
+        <p class="text-slate-600 text-sm">Не підійшло — повернемо 100% без жодних питань. Ніякого ризику.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     6. ЯК ЦЕ ПРАЦЮЄ
+     ============================================================ -->
+<section class="bg-brand-700 text-white py-16 px-4">
+  <div class="max-w-4xl mx-auto">
+
+    <div class="text-center mb-12">
+      <p class="text-teal-300 font-semibold uppercase tracking-wider text-sm mb-2">Покроковий процес</p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold">
+        Як це працює — від оплати до результату
+      </h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <div class="text-center">
+        <div class="w-14 h-14 bg-amber-400 text-slate-900 rounded-full flex items-center justify-center text-xl font-extrabold mx-auto mb-4">1</div>
+        <h3 class="font-bold mb-2">Купуєте</h3>
+        <p class="text-teal-200 text-sm">Оплата — 199 грн. Миттєвий доступ до всіх матеріалів.</p>
+      </div>
+
+      <div class="text-center">
+        <div class="w-14 h-14 bg-amber-400 text-slate-900 rounded-full flex items-center justify-center text-xl font-extrabold mx-auto mb-4">2</div>
+        <h3 class="font-bold mb-2">Отримуєте Урок 0</h3>
+        <p class="text-teal-200 text-sm">Безкоштовна діагностика — перша перемога вже сьогодні.</p>
+      </div>
+
+      <div class="text-center">
+        <div class="w-14 h-14 bg-amber-400 text-slate-900 rounded-full flex items-center justify-center text-xl font-extrabold mx-auto mb-4">3</div>
+        <h3 class="font-bold mb-2">Дивіться уроки</h3>
+        <p class="text-teal-200 text-sm">Уроки 1–3 + PDF-матеріали. Заняття вдома за щоденником прогресу.</p>
+      </div>
+
+      <div class="text-center">
+        <div class="w-14 h-14 bg-amber-400 text-slate-900 rounded-full flex items-center justify-center text-xl font-extrabold mx-auto mb-4">4</div>
+        <h3 class="font-bold mb-2">Бачите зміни</h3>
+        <p class="text-teal-200 text-sm">Перші помітні зміни в ході дитини — вже за 4 тижні.</p>
+      </div>
+
+    </div>
+
+    <div class="mt-10 bg-white/10 rounded-2xl p-5 text-center">
+      <p class="text-teal-100 text-sm">
+        💡 <strong>Після оплати</strong> ви також отримаєте запрошення до повного курсу
+        <em>«Вальгус: Секрет здорових ніг»</em> — для тих, хто хоче глибшого результату.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     7. СОЦІАЛЬНИЙ ДОКАЗ
+     ============================================================ -->
+<section class="bg-white py-16 px-4">
+  <div class="max-w-4xl mx-auto">
+
+    <div class="text-center mb-10">
+      <p class="text-brand-600 font-semibold uppercase tracking-wider text-sm mb-2">Відгуки</p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">
+        Мами вже бачать результат
+      </h2>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="grid grid-cols-3 gap-4 mb-10 bg-brand-50 rounded-2xl p-6 text-center">
+      <div>
+        <div class="text-3xl font-extrabold text-brand-700">4</div>
+        <div class="text-slate-600 text-sm">тижні до перших змін</div>
+      </div>
+      <div>
+        <div class="text-3xl font-extrabold text-brand-700">199</div>
+        <div class="text-slate-600 text-sm">гривень замість 794</div>
+      </div>
+      <div>
+        <div class="text-3xl font-extrabold text-brand-700">0 грн</div>
+        <div class="text-slate-600 text-sm">Урок 0 — безкоштовно</div>
+      </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="grid sm:grid-cols-3 gap-6">
+
+      <div class="bg-slate-50 rounded-2xl p-6 card-hover">
+        <div class="flex items-center gap-1 text-amber-400 mb-3">
+          ★★★★★
+        </div>
+        <p class="text-slate-700 text-sm mb-4 italic">
+          «Після Уроку 0 я нарешті зрозуміла ступінь вальгусу у доньки. Це дало таке полегшення — більше не здається, що я роблю щось наосліп.»
+        </p>
+        <div class="flex items-center gap-3">
+          <!-- TODO: Додати реальне фото відгуку в images/ -->
+          <div class="photo-placeholder w-10 h-10 rounded-full overflow-hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-semibold text-slate-800 text-sm">Оксана М.</div>
+            <div class="text-slate-500 text-xs">мама, Київ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 rounded-2xl p-6 card-hover">
+        <div class="flex items-center gap-1 text-amber-400 mb-3">
+          ★★★★★
+        </div>
+        <p class="text-slate-700 text-sm mb-4 italic">
+          «Урок 2 — це взагалі відкриття. Ми 3 місяці робили неправильно! Добре, що Лариса пояснила, чого не можна робити. Тепер маю впевненість.»
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="photo-placeholder w-10 h-10 rounded-full overflow-hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-semibold text-slate-800 text-sm">Наталія Т.</div>
+            <div class="text-slate-500 text-xs">мама, Харків</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 rounded-2xl p-6 card-hover">
+        <div class="flex items-center gap-1 text-amber-400 mb-3">
+          ★★★★★
+        </div>
+        <p class="text-slate-700 text-sm mb-4 italic">
+          «За 4 тижні педіатр сама помітила, що хода Артема стала кращою. Я навіть не очікувала такого результату так швидко.»
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="photo-placeholder w-10 h-10 rounded-full overflow-hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-semibold text-slate-800 text-sm">Ірина Б.</div>
+            <div class="text-slate-500 text-xs">мама, Львів</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     8. ПРО ЛАРИСА ВУЛЛІНГЕР
+     ============================================================ -->
+<section class="bg-slate-50 py-16 px-4">
+  <div class="max-w-3xl mx-auto">
+
+    <div class="text-center mb-10">
+      <p class="text-brand-600 font-semibold uppercase tracking-wider text-sm mb-2">Хто я</p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">
+        Ларися Вуллінгер
+      </h2>
+    </div>
+
+    <div class="flex flex-col sm:flex-row items-center gap-8 bg-white rounded-2xl p-8 shadow-sm">
+
+      <!-- Photo with fallback -->
+      <div class="flex-shrink-0">
+        <!--
+          Щоб додати фото:
+          1. Покладіть файл у папку images/ з іменем larisa.jpg
+          2. Видаліть блок photo-placeholder нижче
+          3. Розкоментуйте тег <img>
+        -->
+        <div class="photo-placeholder w-40 h-40 rounded-full">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-20 h-20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          <!-- Розкоментуйте коли фото буде готове:
+          <img src="images/larisa.jpg" alt="Лариса Вуллінгер" class="w-full h-full object-cover" />
+          -->
+        </div>
+      </div>
+
+      <div>
+        <p class="text-slate-700 mb-4">
+          Спеціаліст з корекції постави та деформацій стоп у дітей. Понад
+          <strong>10 років</strong> практики, сотні дітей з покращеною ходою.
+        </p>
+        <p class="text-slate-700 mb-4">
+          Розробила власний метод, який дозволяє мамам отримати реальний результат вдома —
+          без черг до лікарів і без страху нашкодити.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <span class="bg-brand-50 text-brand-700 text-sm font-medium px-3 py-1 rounded-full border border-brand-200">10+ років досвіду</span>
+          <span class="bg-brand-50 text-brand-700 text-sm font-medium px-3 py-1 rounded-full border border-brand-200">Авторська методика</span>
+          <span class="bg-brand-50 text-brand-700 text-sm font-medium px-3 py-1 rounded-full border border-brand-200">Показано на дітях</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     9. ЦІНИ / ОФФЕР
+     ============================================================ -->
+<section id="offer" class="bg-white py-16 px-4">
+  <div class="max-w-2xl mx-auto">
+
+    <div class="text-center mb-8">
+      <p class="text-brand-600 font-semibold uppercase tracking-wider text-sm mb-2">Ваш набір</p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">
+        Усе, що потрібно — в одному пакеті
+      </h2>
+    </div>
+
+    <div class="bg-white border-2 border-brand-600 rounded-3xl overflow-hidden shadow-2xl">
+
+      <!-- Header -->
+      <div class="gradient-hero text-white p-6 text-center">
+        <h3 class="text-xl font-extrabold mb-1">«Вальгус під контролем»</h3>
+        <p class="text-teal-200 text-sm">Міні-курс методу Лариси Вуллінгер</p>
+      </div>
+
+      <!-- Items list -->
+      <div class="p-6">
+        <ul class="space-y-3 mb-6">
+
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <div class="flex-1 flex justify-between gap-2">
+              <span class="text-slate-700 text-sm">Урок 0 «Діагностика вдома за 3 хв»</span>
+              <span class="text-slate-400 text-sm line-through flex-shrink-0">150 грн</span>
+            </div>
+            <span class="bg-amber-100 text-amber-700 text-xs font-bold px-2 py-0.5 rounded-full flex-shrink-0">БЕЗКОШТОВНО</span>
+          </li>
+
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <div class="flex-1 flex justify-between gap-2">
+              <span class="text-slate-700 text-sm">Урок 1 «3 базові вправи: техніка + показ»</span>
+              <span class="text-slate-400 text-sm line-through flex-shrink-0">150 грн</span>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <div class="flex-1 flex justify-between gap-2">
+              <span class="text-slate-700 text-sm">Урок 2 «Помилки, які шкодять: що НЕ робити»</span>
+              <span class="text-slate-400 text-sm line-through flex-shrink-0">150 грн</span>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <div class="flex-1 flex justify-between gap-2">
+              <span class="text-slate-700 text-sm">Урок 3 «Прогресія: що робити, коли є покращення»</span>
+              <span class="text-slate-400 text-sm line-through flex-shrink-0">150 грн</span>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <div class="flex-1 flex justify-between gap-2">
+              <span class="text-slate-700 text-sm">Чекліст «4 тижні прогресу» (PDF щоденник)</span>
+              <span class="text-slate-400 text-sm line-through flex-shrink-0">97 грн</span>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <div class="flex-1 flex justify-between gap-2">
+              <span class="text-slate-700 text-sm">Гайд «Правильне взуття: 5 критеріїв»</span>
+              <span class="text-slate-400 text-sm line-through flex-shrink-0">97 грн</span>
+            </div>
+          </li>
+
+        </ul>
+
+        <!-- Price -->
+        <div class="border-t border-slate-100 pt-5 mb-5">
+          <div class="flex justify-between items-center mb-1">
+            <span class="text-slate-500 text-sm">Загальна вартість:</span>
+            <span class="text-slate-400 line-through text-sm">794 грн</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-lg font-bold text-slate-800">Ваша ціна сьогодні:</span>
+            <span class="text-3xl font-extrabold text-brand-700">199 грн</span>
+          </div>
+        </div>
+
+        <!-- Bonus -->
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-5">
+          <p class="text-sm font-semibold text-amber-800">
+            🎁 Перші 30 покупців отримують: персональна відеовідповідь Лариси на одне запитання про стан стоп вашої дитини
+          </p>
+        </div>
+
+        <!-- CTA -->
+        <!-- TODO: замінити href="#" на реальне посилання платіжної системи -->
+        <a href="#"
+           class="block w-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-lg text-center py-4 rounded-xl shadow-lg transition transform hover:scale-105 mb-3">
+          Отримати міні-курс за 199 грн →
+        </a>
+
+        <!-- Guarantee -->
+        <div class="flex items-center justify-center gap-2 text-slate-500 text-sm">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          Гарантія 7 днів — повернення без питань
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     10. ФІНАЛЬНИЙ CTA
+     ============================================================ -->
+<section class="gradient-hero text-white py-16 px-4">
+  <div class="max-w-2xl mx-auto text-center">
+
+    <h2 class="text-2xl sm:text-3xl font-extrabold mb-4">
+      Ваша дитина заслуговує на здорову ходу
+    </h2>
+    <p class="text-teal-100 mb-8 text-lg">
+      Не чекайте ще один місяць у чергах. Почніть вже сьогодні — з безкоштовного Уроку 0.
+    </p>
+
+    <a href="#offer"
+       class="inline-block bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-lg px-10 py-4 rounded-xl shadow-lg transition transform hover:scale-105 mb-6 pulse-slow">
+      Отримати за 199 грн — гарантія 7 днів
+    </a>
+
+    <p class="text-teal-300 text-sm">
+      🛡️ Якщо протягом 7 днів вам не підійде — повернемо гроші повністю. Без питань.
+    </p>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     11. FAQ
+     ============================================================ -->
+<section class="bg-slate-50 py-16 px-4">
+  <div class="max-w-2xl mx-auto">
+
+    <div class="text-center mb-10">
+      <p class="text-brand-600 font-semibold uppercase tracking-wider text-sm mb-2">Питання</p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">Часті запитання</h2>
+    </div>
+
+    <div class="space-y-3" x-data="faqSection()">
+
+      <template x-for="(faq, i) in faqs" :key="i">
+        <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+          <button
+            @click="active = active === i ? null : i"
+            class="w-full text-left flex justify-between items-center p-5 font-semibold text-slate-800 hover:bg-slate-50 transition">
+            <span x-text="faq.q"></span>
+            <svg class="w-5 h-5 text-brand-600 flex-shrink-0 transition-transform duration-200"
+                 :class="active === i ? 'rotate-45' : ''"
+                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+          </button>
+          <div x-show="active === i" x-cloak
+               x-transition:enter="transition ease-out duration-200"
+               x-transition:enter-start="opacity-0 -translate-y-1"
+               x-transition:enter-end="opacity-100 translate-y-0"
+               class="px-5 pb-5 text-slate-600 text-sm leading-relaxed" x-text="faq.a"></div>
+        </div>
+      </template>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-slate-800 text-slate-400 py-8 px-4 text-center text-sm">
+  <p>© 2024 Ларися Вуллінгер. Усі права захищені.</p>
+  <p class="mt-1">Маєте питання? Напишіть нам.</p>
+</footer>
+
+<!-- ============================================================
+     Alpine.js scripts
+     ============================================================ -->
+<script>
+  // Countdown timer — встановіть дату дедлайну нижче
+  function countdown() {
+    // TODO: Замініть на реальну дату дедлайну
+    const deadline = new Date('2025-06-30T23:59:59');
+
+    return {
+      units: [
+        { label: 'Днів',   value: '00' },
+        { label: 'Год',    value: '00' },
+        { label: 'Хв',     value: '00' },
+        { label: 'Сек',    value: '00' },
+      ],
+      start() {
+        this.tick();
+        setInterval(() => this.tick(), 1000);
+      },
+      tick() {
+        const now  = new Date().getTime();
+        const diff = deadline.getTime() - now;
+        if (diff <= 0) {
+          this.units.forEach(u => u.value = '00');
+          return;
+        }
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+        this.units[0].value = String(d).padStart(2, '0');
+        this.units[1].value = String(h).padStart(2, '0');
+        this.units[2].value = String(m).padStart(2, '0');
+        this.units[3].value = String(s).padStart(2, '0');
+      }
+    }
+  }
+
+  document.addEventListener('alpine:init', () => {
+    Alpine.data('faqSection', () => ({
+      active: null,
+      faqs: [
+        {
+          q: 'Для якого віку підходить курс?',
+          a: 'Метод підходить для дітей від 2 до 10 років. У цьому віці стопа ще активно формується і добре піддається корекції. Для дітей старше — результат також можливий, але потребує більше часу.'
+        },
+        {
+          q: 'Як я отримаю доступ до курсу?',
+          a: 'Відразу після оплати на вашу електронну пошту надійде лист з посиланням на особистий кабінет. Доступ — миттєвий, 24/7, без обмежень по часу.'
+        },
+        {
+          q: 'Що якщо курс мені не підійде?',
+          a: 'Протягом 7 днів після покупки ви можете запросити повне повернення коштів — без жодних питань і пояснень. Просто напишіть нам.'
+        },
+        {
+          q: 'Чи потрібне спеціальне обладнання?',
+          a: 'Ні. Всі вправи виконуються вдома без будь-якого обладнання. Потрібно лише рівна підлога і 15–20 хвилин на день.'
+        },
+        {
+          q: 'Коли я побачу перший результат?',
+          a: 'Урок 0 дасть результат вже сьогодні — ви точно зрозумієте ступінь вальгусу своєї дитини. Перші зміни в ході — зазвичай через 2–4 тижні регулярних занять.'
+        },
+        {
+          q: 'Чи безпечні вправи? Я боюсь нашкодити.',
+          a: 'Саме тому в курсі є Урок 2 «Що НЕ робити» — він повністю закриває це питання. Після нього ви точно знатимете, що безпечно, а чого уникати. Всі вправи перевірені на практиці з реальними дітьми.'
+        },
+      ]
+    }));
+  });
+</script>
+
+</body>
+</html>
